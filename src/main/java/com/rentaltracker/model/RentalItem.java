@@ -6,10 +6,22 @@ package com.rentaltracker.model;
 public class RentalItem {
 
     /** The kind of equipment. */
-    public enum ItemType { KAYAK, MOUNTAIN_BIKE }
+    public enum ItemType {
+        KAYAK("Kayak"), MOUNTAIN_BIKE("Mountain Bike");
+
+        private final String label;
+        ItemType(String label) { this.label = label; }
+        @Override public String toString() { return label; }
+    }
 
     /** Current availability of the item (FR-1.3). */
-    public enum Status { AVAILABLE, RENTED, UNAVAILABLE }
+    public enum Status {
+        AVAILABLE("Available"), RENTED("Rented"), UNAVAILABLE("Unavailable");
+
+        private final String label;
+        Status(String label) { this.label = label; }
+        @Override public String toString() { return label; }
+    }
 
     private final String id;
     private ItemType type;
