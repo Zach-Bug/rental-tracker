@@ -35,8 +35,11 @@ See [docs/RequirementsSpecification.md](docs/RequirementsSpecification.md) for t
 ## Technologies
 
 - **Language:** Java (JDK 17+)
+- **User interface:** Java Swing *(used in the Iteration 2 prototype)*
+- **Storage:** in-memory for now; saving to disk is planned
 - **Build tool:** Maven *(planned)*
 - **Testing:** JUnit 5 *(planned)*
+- **Version control and docs:** Git/GitHub, Markdown, draw.io (UML diagrams)
 
 ## Repository Structure
 
@@ -47,7 +50,8 @@ rental-tracker/
 ├── docs/
 │   ├── RequirementsSpecification.md   # Functional & non-functional requirements
 │   ├── RiskRegister.md                # Project risks and mitigations
-│   └── ProductBacklog.md              # Prioritized, traceable backlog
+│   ├── ProductBacklog.md              # Prioritized, traceable backlog
+│   └── Iteration2.md                  # Iteration 2 goal, scope, and how to run
 ├── UserStories/
 │   └── UserStories.md                 # 15 user stories with acceptance criteria
 ├── Diagrams/
@@ -55,6 +59,10 @@ rental-tracker/
 │   └── ActivityDiagrams/              # UML activity diagrams (.drawio)
 └── src/
     ├── main/java/com/rentaltracker/   # Application source code
+    ├── Main.java                      # Entry point (loads sample data, opens the window)
+    │   ├── model/                     # Domain classes (RentalItem)
+    │   ├── repository/                # Storage (in-memory for now)
+    │   └── ui/                        # Swing screens (ItemListFrame)
     └── test/java/com/rentaltracker/   # Unit tests
 ```
 
@@ -67,7 +75,38 @@ rental-tracker/
 | [Product Backlog](docs/ProductBacklog.md) | Initial backlog linked to requirements |
 | [User Stories](UserStories/UserStories.md) | 15 user stories with acceptance criteria |
 | [Diagrams](Diagrams/README.md) | Use case diagram and activity diagrams (draw.io XML) |
+| [Iteration 2](docs/Iteration2.md) | Goal, scope, delivered work, and limitations of the current prototype |
+
+## Current Progress
+ 
+**Iteration 1 (planning):** requirements, risk register, product backlog, user stories, and UML diagrams.
+ 
+**Iteration 2 (prototype):** a working item listing screen (on the `Iteration#2` branch) that:
+- shows all kayaks and mountain bikes with their status (Available, Rented, Unavailable)
+- filters by type and status and searches by ID or description
+- adds new items, rejecting blank or duplicate IDs
+- changes the status of a selected item
+ 
+Not yet done: saving data to disk, editing/retiring items, renters, bookings and calendar, accessories, overdue alerts, login, and automated tests. See the [Product Backlog](docs/ProductBacklog.md) for what is planned.
 
 ## Getting Started
 
-Implementation has not started yet. Build and run instructions will be added in `src/` as development begins.
+**Requirements:** JDK 17 or later (`javac -version` should show 17+).
+ 
+From the project folder in PowerShell (Windows):
+ 
+```
+mkdir out
+javac -d out (Get-ChildItem -Recurse src\main\java -Filter *.java | ForEach-Object FullName)
+java -cp .\out com.rentaltracker.Main
+```
+ 
+On macOS or Linux:
+ 
+```
+mkdir out
+javac -d out $(find src/main/java -name '*.java')
+java -cp out com.rentaltracker.Main
+```
+ 
+A window opens with six sample items. Data is kept in memory only, so changes disappear when the window is closed.
